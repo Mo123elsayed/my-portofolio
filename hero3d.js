@@ -47,7 +47,7 @@ function rot(yaw,pit){var cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pit),sx=
 /* R = Rx(pit) * Ry(yaw), column-major mat3 */
 return new Float32Array([cy,sx*sy,-cx*sy, 0,cx,sx, sy,-sx*cx,cx*cy])}
 function draw(now){
-if(!vis||document.hidden){last=0;return}
+if(!vis||document.hidden){last=0;running=false;return}
 var dt=last?Math.min(.05,(now-last)/1000):.016;last=now;var t=now/1000;
 var sy=scrollY,ds=sy-lastY;lastY=sy;
 spinV+=ds*.012;spinV=Math.max(-9,Math.min(9,spinV));spinV+=(-spin*14-spinV*3.2)*dt;spin+=spinV*dt;
@@ -65,13 +65,14 @@ gl.bindBuffer(gl.ARRAY_BUFFER,edgBuf);gl.vertexAttribPointer(aA,3,gl.FLOAT,false
 gl.uniform1f(uMode,1);
 parts.forEach(function(o){gl.uniform3fv(uEdge,o.S.edge);gl.drawArrays(gl.LINES,o.es,o.ec)});
 if(!reduce&&!REC)requestAnimationFrame(draw)}
-function start(){last=0;requestAnimationFrame(draw)}
+var running=false;function start(){if(running)return;running=true;last=0;requestAnimationFrame(draw)}
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!REC)start()}).observe(cv);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&!REC)start()});
 function mv(x,y){var r=cv.getBoundingClientRect();px=Math.max(-1,Math.min(1,(x-(r.left+r.width/2))/(innerWidth*.5)));py=Math.max(-1,Math.min(1,(y-(r.top+r.height/2))/(innerHeight*.5)));hasPtr=true}
 addEventListener('pointermove',function(e){mv(e.clientX,e.clientY)},{passive:true});
 addEventListener('touchmove',function(e){var t=e.touches[0];if(t)mv(t.clientX,t.clientY)},{passive:true});
 addEventListener('touchend',function(){hasPtr=false});addEventListener('pointerleave',function(){hasPtr=false});
+cv.addEventListener('webglcontextlost',function(e){e.preventDefault();running=false;vis=false;host.classList.remove('gl');cv.style.display='none'});
 if(REC){}else if(reduce){draw(450)}else start();
 window.__h3d={tick:function(n){vis=true;draw(n)}};
 })();
