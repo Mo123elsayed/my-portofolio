@@ -619,7 +619,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 cs.forEach(function(c){var d=document.createElement('i');d.className='dim';c.appendChild(d)});
 var HOLD=1800,MOVE=600,PER=HOLD+MOVE;
 function pos(t){var k=Math.floor(t/PER),r=t-k*PER;var f=r<HOLD?0:(r-HOLD)/MOVE;f=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;return k+f}
-function draw(t){var a=pos(t),m=window.innerWidth<=760,step=m?150:236;
+var la=null;window.addEventListener('resize',function(){la=null});
+function draw(t){var a=pos(t);if(a===la)return;la=a;var m=window.innerWidth<=760,step=m?150:236;
 cs.forEach(function(c,i){var d=((i-a)%n+n)%n;if(d>n/2)d-=n;var ad=Math.min(Math.abs(d),1.6),near=Math.min(Math.abs(d),1);
 var sc=1-.2*near-.06*Math.max(0,ad-1);var x=d*step*(m?1:1);
 c.style.transform='translateX('+x.toFixed(1)+'px) scale('+sc.toFixed(3)+')';
