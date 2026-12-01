@@ -314,12 +314,21 @@ nav ul a.active::after{content:"";position:absolute;left:0;right:0;bottom:0;heig
 html.scrollfx .pfeat{transform:none!important}
 }
 </style>
+<style>
+.logo .kufic-mark{height:36px;width:auto;display:block;margin-left:0}
+.nav-toggle{display:none;width:42px;height:42px;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:rgba(11,16,36,.55);border:1px solid rgba(0,229,255,.25);border-radius:11px;padding:0;cursor:pointer}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--accent);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:760px){.logo{display:inline-flex}.logo .logo-mark{height:26px}.logo .kufic-mark{height:30px;margin-left:0}nav{height:64px;justify-content:space-between;gap:12px}.nav-toggle{display:inline-flex}nav ul{position:absolute;left:0;right:0;top:100%;display:flex;flex-direction:column;gap:0;font-size:1rem;padding:8px 16px 14px;background:#05060f;border-bottom:1px solid rgba(0,229,255,.22);box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility .22s;pointer-events:none}nav ul.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}nav ul li a{display:block;padding:12px 4px}nav ul li+li a{border-top:1px solid rgba(27,36,71,.7)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><nav aria-label="Primary">
-<a class="logo" href="#top"><img width="76" height="68" class="logo-mark" alt="" src="assets/1-logo.png">Mohamed<span>.</span>Elsayed</a>
-<ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="logo" href="#top"><img class="kufic-mark" width="99" height="26" alt="محمد السيد" lang="ar" src="assets/kufic-name.png"></a><button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+<ul id="nav-menu"><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav></div></header>
 
 <main id="main"><span id="top"></span>
@@ -542,6 +551,17 @@ map.forEach(function(x){x.a.classList.toggle('active',x.el===en.target);if(x.el=
 });
 },{rootMargin:'-45% 0px -50% 0px',threshold:0});
 map.forEach(function(x){io.observe(x.el)});
+})();
+</script>
+<script>
+(function(){
+var t=document.querySelector('.nav-toggle'),m=document.getElementById('nav-menu');
+if(!t||!m)return;
+function set(o){m.classList.toggle('open',o);t.setAttribute('aria-expanded',o?'true':'false');t.setAttribute('aria-label',o?'Close menu':'Open menu')}
+t.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'))});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&!t.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 })();
 </script>
 </body>
