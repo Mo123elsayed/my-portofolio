@@ -323,7 +323,56 @@ html.scrollfx .pfeat{transform:none!important}
 .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media(max-width:760px){.logo{display:inline-flex}.logo .logo-mark{height:26px}.logo .kufic-mark{height:30px;margin-left:0}nav{height:64px;justify-content:space-between;gap:12px}.nav-toggle{display:inline-flex}nav ul{position:absolute;left:0;right:0;top:100%;display:flex;flex-direction:column;gap:0;font-size:1rem;padding:8px 16px 14px;background:#05060f;border-bottom:1px solid rgba(0,229,255,.22);box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility .22s;pointer-events:none}nav ul.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}nav ul li a{display:block;padding:12px 4px}nav ul li+li a{border-top:1px solid rgba(27,36,71,.7)}}
 </style>
-</head>
+<style>#hero3d{display:none;width:100%;aspect-ratio:1/1}.fl.gl{opacity:.95;filter:drop-shadow(0 0 18px rgba(0,229,255,.4)) drop-shadow(0 0 24px rgba(180,92,255,.3))}.fl.gl #hero3d{display:block}.fl.gl svg{display:none}@media(max-width:1100px){.fl.gl{opacity:.8}}@media(max-width:760px){.fl.gl{width:190px;margin:14px auto 6px;opacity:.95}}</style><style>
+/* glass / fresh pass (experimental) */
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);background:radial-gradient(520px 340px at 8% 78%,rgba(0,229,255,.16),transparent 70%),radial-gradient(560px 380px at 82% 22%,rgba(180,92,255,.22),transparent 70%),radial-gradient(420px 300px at 62% 96%,rgba(255,110,214,.14),transparent 70%)}
+.hero .btn{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 24px rgba(0,0,0,.28);color:#f2f6ff;border-radius:14px}
+.hero .btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(120,140,255,.28)}
+.hero .btn.primary{background:linear-gradient(120deg,rgba(0,229,255,.62),rgba(180,92,255,.62));border:1px solid rgba(255,255,255,.34);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px rgba(0,229,255,.25),0 6px 26px rgba(180,92,255,.28)}
+.hero .btn.primary:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 36px rgba(0,229,255,.38),0 8px 32px rgba(180,92,255,.42)}
+.hero .tag{background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 18px rgba(0,229,255,.22)}
+header{background:rgba(8,10,26,.5);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.1)}
+.glass-card{position:absolute;z-index:1;pointer-events:none;right:max(5%,calc((100% - 1040px)/2 + 8px));top:calc(50% + 150px);width:clamp(220px,24vw,290px);padding:14px 16px;border-radius:18px;background:linear-gradient(140deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 40px rgba(0,0,0,.35)}
+.glass-card small{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(220,230,255,.62);margin-bottom:5px}
+.glass-card b{display:block;font-size:1rem;color:#fff;font-weight:650;margin-bottom:10px}
+.glass-card span{display:inline-block;font-size:.78rem;padding:4px 11px;border-radius:999px;background:linear-gradient(120deg,rgba(0,229,255,.28),rgba(180,92,255,.3));border:1px solid rgba(255,255,255,.26);color:#eaf6ff}
+@media(max-width:1100px){.glass-card{display:none}}
+@media(max-width:760px){.hero .btn{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
+</style><style>
+/* centered arc hero (experimental, wireframe 1 adapted) */
+.hero{text-align:center;padding:clamp(40px,6vw,72px) 0 clamp(56px,7vw,96px)!important}
+.hero .code-scene,.hero .glass-card{display:none!important}
+.hero .fl,.hero .fl.gl{position:relative;right:auto;top:auto;margin:0 auto -6px;width:clamp(190px,21vw,270px);z-index:1}
+.hero::after{content:"";position:absolute;z-index:0;pointer-events:none;left:50%;top:60%;width:175%;height:1900px;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(255,255,255,.2);background:radial-gradient(ellipse 50% 28% at 50% 0%,rgba(160,120,255,.34),rgba(0,229,255,.1) 55%,transparent 80%);box-shadow:0 0 0 36px rgba(255,255,255,.028),0 0 0 84px rgba(180,92,255,.035),0 -20px 90px rgba(120,140,255,.3)}
+.hero .tag{margin-bottom:18px}
+.hero h1{max-width:860px;margin-left:auto;margin-right:auto}
+.hero .lead{max-width:640px;margin-left:auto;margin-right:auto}
+.hero .btns{justify-content:center}
+.hero .btns .btn{flex:0 0 auto}
+.hero .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:820px;margin:34px auto 0;text-align:left}
+.hero .facts>div{padding:14px 16px;border-radius:16px;background:linear-gradient(140deg,rgba(255,255,255,.1),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 30px rgba(0,0,0,.28);font-size:.85rem;color:rgba(215,225,250,.75)}
+.hero .facts>div b{display:block;color:#fff;font-size:.98rem;margin-bottom:3px}
+@media(max-width:760px){.hero .fl,.hero .fl.gl{width:200px;margin:6px auto 2px}.hero::after{top:70%;width:260%}.hero .btns .btn{flex:1 1 40%}.hero .btns .btn.primary{flex:1 1 100%}.hero .facts{grid-template-columns:1fr;max-width:420px;gap:10px;margin-top:26px}}
+</style><style>
+.car{position:relative;height:470px;overflow:hidden;margin:6px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.car::before{content:"";position:absolute;left:50%;top:50%;width:46%;height:80%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(150,110,255,.35),rgba(0,229,255,.12) 55%,transparent 72%);pointer-events:none}
+.cc{position:absolute;left:50%;top:50%;width:216px;height:378px;margin:-189px 0 0 -108px;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.28);background:#0a0d22;box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3);will-change:transform,filter}
+.cc img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cc .cap{position:absolute;left:12px;bottom:12px;font-size:.74rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;background:rgba(8,10,26,.6);border:1px solid rgba(255,255,255,.2);color:#fff}
+.cc .dim{position:absolute;inset:0;background:#050818;pointer-events:none}
+@media(max-width:760px){.car{height:350px}.cc{width:160px;height:280px;margin:-140px 0 0 -80px;border-radius:20px}}
+</style><style id="glass-v2">
+:root{--r-ctl:14px;--r-surf:20px}
+.hero .btns{position:relative;isolation:isolate}
+.hero .btns::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(560px,96%);height:150%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 28% 50%,rgba(0,229,255,.34),transparent 58%),radial-gradient(ellipse at 74% 50%,rgba(180,92,255,.36),transparent 58%);filter:blur(22px);pointer-events:none}
+.hero .btn{border-radius:var(--r-ctl)}
+.hero .btn:not(.primary){background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 16px rgba(0,0,0,.22)}
+.hero .btn.primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 18px rgba(0,229,255,.3)}
+.hero .facts{position:relative;isolation:isolate}
+.hero .facts::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:80%;height:120%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 20% 50%,rgba(0,229,255,.22),transparent 60%),radial-gradient(ellipse at 80% 50%,rgba(180,92,255,.26),transparent 60%);filter:blur(24px);pointer-events:none}
+.hero .facts>div{border-radius:var(--r-surf);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);border-top-color:rgba(255,255,255,.38);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px rgba(0,0,0,.25)}
+.cc,.cc{border-radius:var(--r-surf)!important}
+</style><style id="fv">@font-face{font-family:"FV";src:url(assets/Manrope.woff2) format("woff2");font-weight:100 900;font-display:swap}h1,h2,h3,.lead,.hero .tag,.facts b{font-family:"FV",system-ui,sans-serif!important}h1,h2{font-weight:800!important;letter-spacing:-0.025em}.lead{font-weight:400}.facts b{font-weight:700}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap"><nav aria-label="Primary">
@@ -343,7 +392,7 @@ html.scrollfx .pfeat{transform:none!important}
 09
 10
 11
-12</span><pre class="code-output"><code class="code-text"></code><span class="code-caret"></span></pre></div></div></div><div class="fl" aria-hidden="true"><svg viewBox="0 0 24 24" role="presentation" focusable="false"><path class="fl-a" d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357z"/><path class="fl-b" d="M14.328 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></svg></div><div class="wrap">
+12</span><pre class="code-output"><code class="code-text"></code><span class="code-caret"></span></pre></div></div></div><div class="fl" aria-hidden="true"><canvas id="hero3d" width="340" height="340"></canvas><svg viewBox="0 0 24 24" role="presentation" focusable="false"><path class="fl-a" d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357z"/><path class="fl-b" d="M14.328 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></svg></div><div class="glass-card" aria-hidden="true"><small>Built with</small><b>Flutter · Dart · Bloc · Firebase</b><span>Open to junior roles</span></div><div class="wrap">
 <span class="tag reveal in">Open to junior Flutter / mobile developer roles</span>
 <h1 id="h-top">Hi, I'm Mohamed.<br>I build <em>Flutter</em> mobile apps.</h1>
 <p class="lead" id="typed" data-text="Junior Flutter developer based in Cairo, Egypt. I build cross-platform apps with Dart, Bloc and Firebase, with a focus on clean code and responsive interfaces.">Junior Flutter developer based in Cairo, Egypt. I build cross-platform apps with Dart, Bloc and Firebase, with a focus on clean code and responsive interfaces.</p>
@@ -358,6 +407,7 @@ html.scrollfx .pfeat{transform:none!important}
 <div><b>Flutter certified</b>NTI, May 2025</div>
 </div>
 </div></div>
+<div class="car" id="car" role="img" aria-label="Screenshots of Mohamed's Flutter apps"><div class="cc"><img src="assets/10-movies-4.webp" alt="Movie App app screenshot" loading="lazy"><span class="cap">Movie App</span></div><div class="cc"><img src="assets/20-weather-1.webp" alt="Weather Now app screenshot" loading="lazy"><span class="cap">Weather Now</span></div><div class="cc"><img src="assets/15-travel-1.webp" alt="Travel Guide app screenshot" loading="lazy"><span class="cap">Travel Guide</span></div><div class="cc"><img src="assets/11-todo-1.webp" alt="ToDo app screenshot" loading="lazy"><span class="cap">ToDo</span></div><div class="cc"><img src="assets/7-movies-1.webp" alt="Movie App app screenshot" loading="lazy"><span class="cap">Movie App</span></div><div class="cc"><img src="assets/21-weather-2.webp" alt="Weather Now app screenshot" loading="lazy"><span class="cap">Weather Now</span></div><div class="cc"><img src="assets/16-travel-2.webp" alt="Travel Guide app screenshot" loading="lazy"><span class="cap">Travel Guide</span></div></div>
 
 <section aria-labelledby="h-about" id="about"><div class="wrap">
 <div class="eyebrow">About</div><h2 id="h-about">A bit about me</h2>
@@ -564,5 +614,22 @@ document.addEventListener('click',function(e){if(m.classList.contains('open')&&!
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 })();
 </script>
-</body>
+<script src="hero3d.js" defer></script><script>
+(function(){var car=document.getElementById('car');if(!car)return;var cs=[].slice.call(car.querySelectorAll('.cc')),n=cs.length;
+cs.forEach(function(c){var d=document.createElement('i');d.className='dim';c.appendChild(d)});
+var HOLD=1800,MOVE=600,PER=HOLD+MOVE;
+function pos(t){var k=Math.floor(t/PER),r=t-k*PER;var f=r<HOLD?0:(r-HOLD)/MOVE;f=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;return k+f}
+function draw(t){var a=pos(t),m=window.innerWidth<=760,step=m?150:236;
+cs.forEach(function(c,i){var d=((i-a)%n+n)%n;if(d>n/2)d-=n;var ad=Math.min(Math.abs(d),1.6),near=Math.min(Math.abs(d),1);
+var sc=1-.2*near-.06*Math.max(0,ad-1);var x=d*step*(m?1:1);
+c.style.transform='translateX('+x.toFixed(1)+'px) scale('+sc.toFixed(3)+')';
+c.style.filter='blur('+(near*2.6).toFixed(2)+'px)';
+c.style.opacity=Math.abs(d)>2.6?0:1;c.style.zIndex=100-Math.round(Math.abs(d)*10);
+c.lastChild.style.opacity=(near*.55).toFixed(3)})}
+window.__car=draw;var vis=true,t0=performance.now(),paused=false;
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(car);
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+draw(0);if(location.hash==='#rec'||rm)return;
+(function loop(){if(vis&&!document.hidden)draw(performance.now()-t0);requestAnimationFrame(loop)})()})();
+</script></body>
 </html>
