@@ -631,5 +631,45 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 draw(0);if(location.hash==='#rec'||rm)return;
 (function loop(){if(vis&&!document.hidden)draw(performance.now()-t0);requestAnimationFrame(loop)})()})();
-</script></body>
+</script><style id="rail">
+.rail{position:fixed;z-index:60;background:#000;display:flex;align-items:center;list-style:none;margin:0}
+.rail a{position:relative;display:flex;align-items:center;justify-content:center;color:#8d93a3;border-radius:14px;transition:color .2s,background .2s}
+.rail a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail a:hover{color:#fff}
+.rail a.on{color:#000;background:var(--accent);box-shadow:0 0 18px rgba(0,229,255,.45)}
+.rail a span{position:absolute;pointer-events:none;opacity:0;white-space:nowrap;background:#000;color:#fff;font:600 12px/1 system-ui,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid #2a2e3a;transition:opacity .15s}
+.rail .rm{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#00e5ff,#b45cff);color:#000;font:800 17px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+@media(min-width:761px){
+.rail{left:14px;top:50%;transform:translateY(-50%);flex-direction:column;gap:10px;padding:14px 10px;border-radius:26px;border:1px solid #2a3150;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.rail a{width:46px;height:46px}
+.rail a span{left:58px}.rail a:hover span{opacity:1}
+.rail .rm{margin-bottom:6px}
+body{padding-left:84px}
+header{display:none}
+}
+@media(max-width:760px){
+.rail{left:50%;bottom:14px;transform:translateX(-50%);gap:4px;padding:8px;border-radius:22px;border:1px solid #2a3150;box-shadow:0 10px 30px rgba(0,0,0,.6);max-width:calc(100% - 24px)}
+.rail a{width:44px;height:44px}.rail a span,.rail .rm{display:none}
+.nav-toggle{display:none!important}
+header{position:static}
+body{padding-bottom:92px}
+}
+@media(max-width:360px){.rail a{width:40px;height:40px}}
+</style>
+<style id="rail-labels">
+.rail a{flex-direction:column;gap:4px}
+.rail a span{position:static!important;opacity:1!important;background:none!important;border:0!important;padding:0!important;border-radius:0;font:600 10px/1 system-ui,sans-serif;letter-spacing:.01em;color:inherit;display:block!important}
+@media(min-width:761px){.rail a{width:58px;height:56px}.rail{padding:14px 8px}}
+@media(max-width:760px){.rail{gap:2px;padding:7px 8px}.rail a{width:52px;height:52px}.rail a span{display:block!important;font-size:9.5px}.rail a svg{width:20px;height:20px}body{padding-bottom:100px}}
+@media(max-width:360px){.rail a{width:47px;height:50px}.rail a span{font-size:9px}}
+</style>
+<div class="rail" role="navigation" aria-label="Section navigation"><div class="rm" aria-hidden="true">M</div>
+<a href="#top" data-s="top" aria-label="Home" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a>
+<a href="#about" data-s="about" aria-label="About" title="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>About</span></a>
+<a href="#projects" data-s="projects" aria-label="Projects" title="Projects"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span>Projects</span></a>
+<a href="#skills" data-s="skills" aria-label="Skills" title="Skills"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg><span>Skills</span></a>
+<a href="#education" data-s="education" aria-label="Education" title="Education"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500"/></svg><span>Education</span></a>
+<a href="#contact" data-s="contact" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.500 7.500l8.500 6 8.500-6"/></svg><span>Contact</span></a></div>
+<script>(function(){var L=[].slice.call(document.querySelectorAll('.rail a')),ids=['top','about','projects','skills','education','contact'],tk=0;function u(){tk=0;var y=innerHeight*.4,cur='top';ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<=y)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='contact';L.forEach(function(a){a.classList.toggle('on',a.dataset.s===cur)})}addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(u)},{passive:true});u()})()</script>
+</body>
 </html>
