@@ -41,7 +41,7 @@ Open `http://localhost:8000` in a browser. This is a website repository, so Flut
 
 ```text
 index.html                                  # Page markup, styles, scripts, embedded images
-Mohamed_Elsayed_Flutter_Developer_CV.pdf    # Downloadable CV
+Mohamed Elsayed - Junior Flutter Developer.pdf    # Downloadable CV
 README.md                                   # Project documentation
 ```
 
