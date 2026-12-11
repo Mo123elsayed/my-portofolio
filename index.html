@@ -3,7 +3,7 @@
 <head>
 
   <style>.hero{isolation:isolate}.code-scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none;contain:layout paint;mask-image:linear-gradient(90deg,transparent 30%,#000 66%);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 66%)}.code-window{position:absolute;right:-24px;top:50%;width:600px;height:410px;margin-top:-205px;transform:perspective(1200px) rotateY(-10deg) rotateZ(-5deg);border:1px solid #7b85ff38;border-radius:18px;background:linear-gradient(135deg,#10162b60,#080b1a30);box-shadow:0 0 80px #5844ff12;opacity:.46;transition:opacity .55s ease,filter .55s ease}.code-window.switching{opacity:0;filter:blur(5px)}.code-bar{height:45px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #7b85ff25;padding:0 18px;color:#a1abd6;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.04em}.code-dot{width:6px;height:6px;border-radius:50%;background:#b45cff70}.code-dot:nth-child(2){background:#00e5ff70}.code-dot:nth-child(3){background:#ff3df270}.code-file{margin-left:13px}.code-lang{margin-left:auto;color:#00e5ff}.code-body{display:flex;padding:24px 18px;gap:18px;font:14px/1.9 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;letter-spacing:0;text-align:left}.code-lines{white-space:pre;color:#777fa74d;text-align:right;flex:none}.code-output{margin:0;white-space:pre;color:#9daece;min-height:270px}.code-output .kw{color:#c78fff}.code-output .type{color:#51d9f0}.code-output .str{color:#86d8be}.code-output .num{color:#f4b98c}.code-output .comment{color:#8190ad}.code-caret{display:inline-block;width:2px;height:1.1em;background:#00e5ff;vertical-align:-.15em;box-shadow:0 0 12px #00e5ff;animation:code-blink 1s steps(1) infinite}@keyframes code-blink{50%{opacity:0}}@media(min-width:1500px){.code-window{right:calc((100% - 1250px)/ 2)}}@media(max-width:1100px) and (min-width:761px){.code-window{right:-160px;opacity:.32}}@media(max-width:760px){.code-scene{mask-image:linear-gradient(#000 0%,#000 48%,transparent 85%);-webkit-mask-image:linear-gradient(#000 0%,#000 48%,transparent 85%)}.code-window{top:24px;right:50%;margin:0 -195px 0 0;width:390px;height:280px;transform:rotate(-5deg);opacity:.34}.code-bar{height:32px;padding:0 14px;font-size:10px}.code-body{padding:14px;gap:12px;font-size:10px;line-height:1.85}.code-output{min-height:210px}.code-window.switching{opacity:0}}@media(prefers-reduced-motion:reduce){.code-caret{display:none}.code-window{transition:none;transform:none}}</style>
-  <script>document.addEventListener("DOMContentLoaded",function(){(function(){"use strict";var e=document.querySelector(".code-scene");if(e){var n=e.querySelector(".code-window"),t=e.querySelector(".code-text"),s=e.querySelector(".code-file"),c=window.matchMedia("(prefers-reduced-motion: reduce)"),i=[{file:"welcome_view.dart",code:"class WelcomeView extends StatelessWidget {\n  const WelcomeView({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Scaffold(\n      body: Center(\n        child: Text('Hello, Flutter!'),\n      ),\n    );\n  }\n}"},{file:"theme_cubit.dart",code:"class ThemeCubit extends Cubit<ThemeMode> {\n  ThemeCubit() : super(ThemeMode.dark);\n\n  void toggleTheme() {\n    final isDark = state == ThemeMode.dark;\n    emit(isDark\n      ? ThemeMode.light\n      : ThemeMode.dark);\n  }\n}"},{file:"task_repository.dart",code:"class TaskRepository {\n  final _db = FirebaseFirestore.instance;\n\n  Stream<QuerySnapshot> watchTasks() {\n    return _db\n      .collection('tasks')\n      .orderBy('createdAt')\n      .snapshots();\n  }\n}"}],d=0,o=0,a="typing",r=null,l=!0;c.addEventListener?c.addEventListener("change",g):c.addListener(g),document.addEventListener("visibilitychange",function(){document.hidden?clearTimeout(r):h(300)}),"IntersectionObserver"in window&&new IntersectionObserver(function(e){(l=e[0].isIntersecting)?h(300):clearTimeout(r)}).observe(e.closest(".hero")),g()}function u(e){return e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function m(){var e=i[d].code.slice(0,o),n="",c=0;e.replace(/('[^'\n]*'?|\b(?:class|extends|const|return|final|void|super)\b|\b[A-Z][A-Za-z0-9_]*\b|\b\d+\b)/g,function(t,s,i){n+=u(e.slice(c,i));var d="'"===t[0]?"str":/^(class|extends|const|return|final|void|super)$/.test(t)?"kw":/^\d/.test(t)?"num":"type";return n+='<span class="'+d+'">'+u(t)+"</span>",c=i+t.length,t}),t.innerHTML=n+u(e.slice(c)),s.textContent=i[d].file}function h(e){clearTimeout(r),c.matches||!l||document.hidden||(r=setTimeout(p,e))}function p(){c.matches||!l||document.hidden||("typing"===a?(o++,m(),o>=i[d].code.length?(a="erasing",h(2400)):h("\n"===i[d].code[o-1]?150:30)):"erasing"===a?(o=Math.max(0,o-3),m(),0===o?(n.classList.add("switching"),a="next",h(600)):h(20)):(d=(d+1)%i.length,a="typing",m(),n.classList.remove("switching"),h(300)))}function g(){clearTimeout(r),n.classList.remove("switching"),c.matches?(o=i[d].code.length,m()):(o=0,a="typing",m(),h(600))}}())});</script><meta charset="UTF-8">
+  <script>document.addEventListener("DOMContentLoaded",function(){(function(){"use strict";var e=document.querySelector(".code-scene");if(e){if(!e.offsetWidth&&!e.offsetHeight)return;var n=e.querySelector(".code-window"),t=e.querySelector(".code-text"),s=e.querySelector(".code-file"),c=window.matchMedia("(prefers-reduced-motion: reduce)"),i=[{file:"welcome_view.dart",code:"class WelcomeView extends StatelessWidget {\n  const WelcomeView({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const Scaffold(\n      body: Center(\n        child: Text('Hello, Flutter!'),\n      ),\n    );\n  }\n}"},{file:"theme_cubit.dart",code:"class ThemeCubit extends Cubit<ThemeMode> {\n  ThemeCubit() : super(ThemeMode.dark);\n\n  void toggleTheme() {\n    final isDark = state == ThemeMode.dark;\n    emit(isDark\n      ? ThemeMode.light\n      : ThemeMode.dark);\n  }\n}"},{file:"task_repository.dart",code:"class TaskRepository {\n  final _db = FirebaseFirestore.instance;\n\n  Stream<QuerySnapshot> watchTasks() {\n    return _db\n      .collection('tasks')\n      .orderBy('createdAt')\n      .snapshots();\n  }\n}"}],d=0,o=0,a="typing",r=null,l=!0;c.addEventListener?c.addEventListener("change",g):c.addListener(g),document.addEventListener("visibilitychange",function(){document.hidden?clearTimeout(r):h(300)}),"IntersectionObserver"in window&&new IntersectionObserver(function(e){(l=e[0].isIntersecting)?h(300):clearTimeout(r)}).observe(e.closest(".hero")),g()}function u(e){return e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function m(){var e=i[d].code.slice(0,o),n="",c=0;e.replace(/('[^'\n]*'?|\b(?:class|extends|const|return|final|void|super)\b|\b[A-Z][A-Za-z0-9_]*\b|\b\d+\b)/g,function(t,s,i){n+=u(e.slice(c,i));var d="'"===t[0]?"str":/^(class|extends|const|return|final|void|super)$/.test(t)?"kw":/^\d/.test(t)?"num":"type";return n+='<span class="'+d+'">'+u(t)+"</span>",c=i+t.length,t}),t.innerHTML=n+u(e.slice(c)),s.textContent=i[d].file}function h(e){clearTimeout(r),c.matches||!l||document.hidden||(r=setTimeout(p,e))}function p(){c.matches||!l||document.hidden||("typing"===a?(o++,m(),o>=i[d].code.length?(a="erasing",h(2400)):h("\n"===i[d].code[o-1]?150:30)):"erasing"===a?(o=Math.max(0,o-3),m(),0===o?(n.classList.add("switching"),a="next",h(600)):h(20)):(d=(d+1)%i.length,a="typing",m(),n.classList.remove("switching"),h(300)))}function g(){clearTimeout(r),n.classList.remove("switching"),c.matches?(o=i[d].code.length,m()):(o=0,a="typing",m(),h(600))}}())});</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Elsayed | Junior Flutter Developer</title>
 <meta name="description" content="Mohamed Elsayed is a junior Flutter developer in Cairo, Egypt, building cross-platform mobile apps with Flutter, Dart, Bloc and Firebase.">
@@ -260,7 +260,6 @@ a:focus-visible,.btn:focus-visible,.ccard:focus-visible{outline:3px solid #fff;o
 @media(max-width:1099px){.gallery-bmi{gap:48px}.gallery-bmi .phone{width:190px}}
 @media(max-width:600px){.gallery-bmi{padding:56px 36px 38px;gap:44px}.gallery-bmi .phone{width:186px}}
 </style>
-<script defer src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <style>
 /* sticky-projects: ONE phone pinned through the Projects section (revert commit to remove) */
 .pstage{position:relative;height:520vh;grid-column:1/-1}
@@ -397,7 +396,7 @@ header{background:rgba(8,10,26,.5);-webkit-backdrop-filter:blur(18px) saturate(1
 <h1 id="h-top">Hi, I'm Mohamed.<br>I build <em>Flutter</em> mobile apps.</h1>
 <p class="lead" id="typed" data-text="Junior Flutter developer based in Cairo, Egypt. I build cross-platform apps with Dart, Bloc and Firebase, with a focus on clean code and responsive interfaces.">Junior Flutter developer based in Cairo, Egypt. I build cross-platform apps with Dart, Bloc and Firebase, with a focus on clean code and responsive interfaces.</p>
 <div class="btns">
-<a class="btn primary" href="Mohamed_Elsayed_Flutter_Developer_CV.pdf" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download CV</a>
+<a class="btn primary" href="Mohamed_Elsayed_Flutter_Developer_CV.pdf" download="Mohamed Elsayed Junior Flutter Developer.pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download CV</a>
 <a class="btn" href="#projects">View projects</a>
 <a class="btn" href="#contact">Get in touch</a>
 </div>
@@ -414,7 +413,7 @@ header{background:rgba(8,10,26,.5);-webkit-backdrop-filter:blur(18px) saturate(1
 <div class="about reveal">
 <div>
 <p>I'm a junior Flutter developer who graduated in 2025 from the Faculty of Computers and Artificial Intelligence, University of Sadat City, with a degree in Information Systems.</p>
-<p>I build cross-platform mobile apps with Flutter and Dart. My projects use Bloc for state management, REST APIs, Firebase for authentication and data, and responsive layouts that work across screen sizes. I structure my projects with an MVVM-inspired folder layout.</p>
+<p>I build cross-platform mobile apps with Flutter and Dart. My projects use Bloc for state management, REST APIs, Firebase for authentication and data, and responsive layouts that work across screen sizes. I structure my projects with a layered, feature-first folder layout around BLoC/Cubit.</p>
 <p>I'm looking for a junior Flutter or mobile developer role where I can contribute, learn from experienced engineers, and keep growing.</p>
 </div>
 <div>
@@ -427,7 +426,7 @@ header{background:rgba(8,10,26,.5);-webkit-backdrop-filter:blur(18px) saturate(1
 <section aria-labelledby="h-projects" id="projects" class="alt"><div class="wrap">
 <div class="eyebrow">Projects</div><h2 id="h-projects">Things I've built</h2>
 <div class="grid">
-<div class="pstage"><div class="psticky"><div class="prow2"><figure class="phone pfeat"><div class="pframe"><div class="pscreens" tabindex="0" role="group" aria-label="Project screenshots - swipe, scroll or use arrow keys"><img src="assets/20-weather-1.webp" alt="Weather Now: Find your city" width="320" height="713" loading="lazy" decoding="async"><img src="assets/21-weather-2.webp" alt="Weather Now: Cairo · sunshine" width="320" height="713" loading="lazy" decoding="async"><img src="assets/22-weather-3.webp" alt="Weather Now: New York · rain" width="320" height="713" loading="lazy" decoding="async"><img src="assets/11-todo-1.webp" width="280" height="607" loading="lazy" decoding="async" alt="ToDo app screenshot: color-coded tasks"><img src="assets/12-todo-2.webp" width="280" height="607" loading="lazy" decoding="async" alt="ToDo app screenshot: add a task"><img src="assets/13-todo-3.webp" width="280" height="607" loading="lazy" decoding="async" alt="ToDo app screenshot: choose a color"><img src="assets/14-todo-4.webp" width="280" height="607" loading="lazy" decoding="async" alt="ToDo app screenshot: task details"><img src="assets/7-movies-1.webp" width="280" height="607" loading="lazy" decoding="async" alt="Movie Browsing App screenshot: home"><img src="assets/8-movies-2.webp" width="280" height="607" loading="lazy" decoding="async" alt="Movie Browsing App screenshot: movie details"><img src="assets/9-movies-3.webp" width="280" height="607" loading="lazy" decoding="async" alt="Movie Browsing App screenshot: watch list"><img src="assets/10-movies-4.webp" width="280" height="607" loading="lazy" decoding="async" alt="Movie Browsing App screenshot: search"><img src="assets/5-bmi-1.webp" alt="BMI Calculator: enter your details" width="320" height="713" loading="lazy" decoding="async"><img src="assets/6-bmi-2.webp" alt="BMI Calculator: result with health guidance" width="320" height="713" loading="lazy" decoding="async"><img src="assets/15-travel-1.webp" width="280" height="607" loading="lazy" decoding="async" alt="Travel Guide app screenshot: welcome screen"><img src="assets/16-travel-2.webp" width="280" height="607" loading="lazy" decoding="async" alt="Travel Guide app screenshot: trip categories"><img src="assets/17-travel-3.webp" width="280" height="607" loading="lazy" decoding="async" alt="Travel Guide app screenshot: category trip list"><img src="assets/18-travel-4.webp" width="280" height="607" loading="lazy" decoding="async" alt="Travel Guide app screenshot: trip details"><img src="assets/19-travel-5.webp" width="280" height="607" loading="lazy" decoding="async" alt="Travel Guide app screenshot: favorite trips"></div></div><figcaption class="pcap">Find your city</figcaption><div class="pdots"></div></figure><div class="ptexts"><div class="pdesc" data-seg="0"><span class="kicker">Flutter app &middot; 01</span><h3>Weather Now</h3><p>A weather app built with Flutter and Bloc, with a folder structure inspired by MVVM. It shows live forecasts from a weather API, stores data locally, and adapts to different screen sizes.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Bloc</span><span class="chip">MVVM-inspired</span><span class="chip">REST API</span></div><a class="src" href="https://github.com/Mo123elsayed/weather_now" target="_blank" rel="noopener noreferrer" aria-label="Weather Now, view source on GitHub">View source <span aria-hidden="true">&rarr;</span></a></div><div class="pdesc" data-seg="1"><span class="kicker">Flutter app &middot; 02</span><h3>ToDo App</h3><p>A cross-platform task manager with Firebase Authentication and Cloud Firestore for backend services. Uses Bloc for state and has a responsive, multi-language interface.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Firebase Auth</span><span class="chip">Firestore</span><span class="chip">Bloc</span></div><a class="src" href="https://github.com/Mo123elsayed/ToDo_app" target="_blank" rel="noopener noreferrer" aria-label="ToDo App, view source on GitHub">View source <span aria-hidden="true">&rarr;</span></a></div><div class="pdesc" data-seg="2"><span class="kicker">Flutter app &middot; 03</span><h3>Movie Browsing App</h3><p>A movie discovery app using the TMDB API. Browse Now Playing, Upcoming, Popular and Top Rated lists, filter by genre, search, and save favorites to a watchlist.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Bloc</span><span class="chip">Dio</span><span class="chip">TMDB API</span></div><a class="src" href="https://github.com/Mo123elsayed/movies_app" target="_blank" rel="noopener noreferrer" aria-label="Movie Browsing App, view source on GitHub">View source <span aria-hidden="true">&rarr;</span></a></div><div class="pdesc" data-seg="3"><span class="kicker">Flutter app &middot; 04</span><h3>BMI Calculator</h3><p>A health calculator with a friendly flow: enter your name, age and gender, set your height and weight, and get your BMI with a clear category and practical health guidance. State is managed with Bloc/Cubit.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Bloc / Cubit</span><span class="chip">Dio</span><span class="chip">Responsive UI</span></div><a class="src" href="https://github.com/Mo123elsayed/BMI-simple-App" target="_blank" rel="noopener noreferrer" aria-label="BMI Calculator, view source on GitHub">View source <span aria-hidden="true">&rarr;</span></a></div><div class="pdesc" data-seg="4"><span class="kicker">Flutter app &middot; 05</span><h3>Travel Guide</h3><p>A tourism app for exploring destinations with images and detailed descriptions. Browse trip categories, view details, and save favorites, with smooth navigation.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Navigation</span><span class="chip">Responsive UI</span></div><a class="src" href="https://github.com/Mo123elsayed/Travel-app" target="_blank" rel="noopener noreferrer" aria-label="Travel Guide, view source on GitHub">View source <span aria-hidden="true">&rarr;</span></a></div></div></div></div></div>
+<div class="pstage"><div class="psticky"><div class="prow2"><figure class="phone pfeat"><div class="pframe"><div class="pscreens" tabindex="0" role="group" aria-label="Project screenshots - swipe, scroll or use arrow keys"><img src="assets/20-weather-1.webp" alt="Weather Now: Find your city" width="320" height="713" loading="lazy" decoding="async"><img src="assets/21-weather-2.webp" alt="Weather Now: Cairo · sunshine" width="320" height="713" loading="lazy" decoding="async"><img src="assets/22-weather-3.webp" alt="Weather Now: New York · rain" width="320" height="713" loading="lazy" decoding="async"><img src="assets/11-todo-1.webp" width="280" height="607" loading="lazy" decoding="async" alt="ToDo app screenshot: color-coded tasks"><img src="assets/12-todo-2.webp" width="280" height="607" loading="lazy" decoding="async" alt="ToDo app screenshot: add a task"><img src="assets/13-todo-3.webp" width="280" height="607" loading="lazy" decoding="async" alt="ToDo app screenshot: choose a color"><img src="assets/14-todo-4.webp" width="280" height="607" loading="lazy" decoding="async" alt="ToDo app screenshot: task details"><img src="assets/7-movies-1.webp" width="280" height="607" loading="lazy" decoding="async" alt="Movie Browsing App screenshot: home"><img src="assets/8-movies-2.webp" width="280" height="607" loading="lazy" decoding="async" alt="Movie Browsing App screenshot: movie details"><img src="assets/9-movies-3.webp" width="280" height="607" loading="lazy" decoding="async" alt="Movie Browsing App screenshot: watch list"><img src="assets/10-movies-4.webp" width="280" height="607" loading="lazy" decoding="async" alt="Movie Browsing App screenshot: search"><img src="assets/5-bmi-1.webp" alt="BMI Calculator: enter your details" width="320" height="713" loading="lazy" decoding="async"><img src="assets/6-bmi-2.webp" alt="BMI Calculator: result with health guidance" width="320" height="713" loading="lazy" decoding="async"><img src="assets/15-travel-1.webp" width="280" height="607" loading="lazy" decoding="async" alt="Travel Guide app screenshot: welcome screen"><img src="assets/16-travel-2.webp" width="280" height="607" loading="lazy" decoding="async" alt="Travel Guide app screenshot: trip categories"><img src="assets/17-travel-3.webp" width="280" height="607" loading="lazy" decoding="async" alt="Travel Guide app screenshot: category trip list"><img src="assets/18-travel-4.webp" width="280" height="607" loading="lazy" decoding="async" alt="Travel Guide app screenshot: trip details"><img src="assets/19-travel-5.webp" width="280" height="607" loading="lazy" decoding="async" alt="Travel Guide app screenshot: favorite trips"></div></div><figcaption class="pcap">Find your city</figcaption><div class="pdots"></div></figure><div class="ptexts"><div class="pdesc" data-seg="0"><span class="kicker">Flutter app &middot; 01</span><h3>Weather Now</h3><p>A weather app built with Flutter and Bloc. It shows live forecasts from a weather API, stores data locally, and adapts to different screen sizes.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Bloc</span><span class="chip">Cubit</span><span class="chip">REST API</span></div><a class="src" href="https://github.com/Mo123elsayed/weather_now" target="_blank" rel="noopener noreferrer" aria-label="Weather Now, view source on GitHub">View source <span aria-hidden="true">&rarr;</span></a></div><div class="pdesc" data-seg="1"><span class="kicker">Flutter app &middot; 02</span><h3>ToDo App</h3><p>A cross-platform task manager with Firebase Authentication and Cloud Firestore for backend services. Uses Bloc for state and has a responsive, multi-language interface.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Firebase Auth</span><span class="chip">Firestore</span><span class="chip">Bloc</span></div><a class="src" href="https://github.com/Mo123elsayed/ToDo_app" target="_blank" rel="noopener noreferrer" aria-label="ToDo App, view source on GitHub">View source <span aria-hidden="true">&rarr;</span></a></div><div class="pdesc" data-seg="2"><span class="kicker">Flutter app &middot; 03</span><h3>Movie Browsing App</h3><p>A movie discovery app using the TMDB API. Browse Now Playing, Upcoming, Popular and Top Rated lists, filter by genre, search, and save favorites to a watchlist.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Bloc</span><span class="chip">Dio</span><span class="chip">TMDB API</span></div><a class="src" href="https://github.com/Mo123elsayed/movies_app" target="_blank" rel="noopener noreferrer" aria-label="Movie Browsing App, view source on GitHub">View source <span aria-hidden="true">&rarr;</span></a></div><div class="pdesc" data-seg="3"><span class="kicker">Flutter app &middot; 04</span><h3>BMI Calculator</h3><p>A health calculator with a friendly flow: enter your name, age and gender, set your height and weight, and get your BMI with a clear category and practical health guidance. State is managed with Bloc/Cubit.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Bloc / Cubit</span><span class="chip">Dio</span><span class="chip">Responsive UI</span></div><a class="src" href="https://github.com/Mo123elsayed/BMI-simple-App" target="_blank" rel="noopener noreferrer" aria-label="BMI Calculator, view source on GitHub">View source <span aria-hidden="true">&rarr;</span></a></div><div class="pdesc" data-seg="4"><span class="kicker">Flutter app &middot; 05</span><h3>Travel Guide</h3><p>A tourism app for exploring destinations with images and detailed descriptions. Browse trip categories, view details, and save favorites, with smooth navigation.</p><div class="chips"><span class="chip">Flutter</span><span class="chip">Navigation</span><span class="chip">Responsive UI</span></div><a class="src" href="https://github.com/Mo123elsayed/Travel-app" target="_blank" rel="noopener noreferrer" aria-label="Travel Guide, view source on GitHub">View source <span aria-hidden="true">&rarr;</span></a></div></div></div></div></div>
 
 
 
@@ -440,7 +439,7 @@ header{background:rgba(8,10,26,.5);-webkit-backdrop-filter:blur(18px) saturate(1
 <div class="eyebrow">Skills</div><h2 id="h-skills">Tools I work with</h2>
 <div class="skills">
 <div class="reveal"><h3>Mobile</h3><ul><li>Flutter</li><li>Dart</li><li>Responsive UI</li><li>Navigation</li></ul></div>
-<div class="reveal"><h3>Architecture &amp; State</h3><ul><li>Bloc</li><li>State management</li><li>MVVM-inspired structure</li><li>Local data storage</li></ul></div>
+<div class="reveal"><h3>Architecture &amp; State</h3><ul><li>Bloc</li><li>State management</li><li>Bloc / Cubit structure</li><li>Local data storage</li></ul></div>
 <div class="reveal"><h3>Backend &amp; Data</h3><ul><li>Firebase Auth &amp; Firestore</li><li>RESTful APIs</li><li>Dio</li><li>SQL &amp; MongoDB</li></ul></div>
 <div class="reveal"><h3>Languages</h3><ul><li>Dart</li><li>Python</li><li>Java</li><li>C++</li></ul></div>
 </div>
@@ -462,7 +461,7 @@ header{background:rgba(8,10,26,.5);-webkit-backdrop-filter:blur(18px) saturate(1
 <li class="reveal"><a class="ccard" href="mailto:muhammed.elsayed.usc@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="clabel">Email</span><span class="cval">muhammed.elsayed.usc@gmail.com</span></a></li>
 <li class="reveal"><a class="ccard" href="https://www.linkedin.com/in/muhammedelsayed-dev" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2 3.77-2 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg><span class="clabel">LinkedIn</span><span class="cval">in/muhammedelsayed-dev</span></a></li>
 <li class="reveal"><a class="ccard" href="https://github.com/Mo123elsayed" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.35 1.08 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg><span class="clabel">GitHub</span><span class="cval">github.com/Mo123elsayed</span></a></li>
-<li class="reveal"><a class="ccard accent" href="Mohamed_Elsayed_Flutter_Developer_CV.pdf" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="clabel">Resume</span><span class="cval">Download CV (PDF)</span></a></li>
+<li class="reveal"><a class="ccard accent" href="Mohamed_Elsayed_Flutter_Developer_CV.pdf" download="Mohamed Elsayed Junior Flutter Developer.pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="clabel">Resume</span><span class="cval">Download CV (PDF)</span></a></li>
 </ul>
 </div></section>
 </main>
@@ -482,12 +481,6 @@ if('IntersectionObserver' in window&&!rm){var o=new IntersectionObserver(functio
    rocks the phone and swaps the screen to that project's screenshots */
 document.addEventListener('DOMContentLoaded',function(){
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* Lenis smooth scroll (technique from the reference video); skipped for reduced motion */
-if(!reduced&&window.Lenis){
-var lenis=new Lenis({duration:1.15,smoothWheel:true});
-var lraf=function(t){lenis.raf(t);requestAnimationFrame(lraf)};
-requestAnimationFrame(lraf);
-}
 var SEGS=[{start:0,count:3,caps:['Find your city','Cairo · sunshine','New York · rain']},{start:3,count:4,caps:['Color-coded tasks','Add a task','Choose a color','Task details']},{start:7,count:4,caps:['Home','Movie details','Watch list','Search']},{start:11,count:2,caps:['Your details','Result &amp; guidance']},{start:13,count:5,caps:['Welcome screen','Trip categories','Category trip list','Trip details','Favorite trips']}];
 var N=SEGS.length;
 var stage=document.querySelector('.pstage');
@@ -542,20 +535,31 @@ else if(e.key==='Home'){e.preventDefault();go(0,true)}
 else if(e.key==='End'){e.preventDefault();go(999,true)}
 });
 function ease(t){return 1-Math.pow(1-t,3)}
-function frame(){
-var vh=window.innerHeight,stick=64;
-var r=stage.getBoundingClientRect();
-var range=stage.offsetHeight-(vh-stick);
-var p=Math.max(0,Math.min(1,(stick-r.top)/range));
-var seg=Math.min(N-1,Math.floor(p*N));
-var segP=p*N-seg;
-setSeg(seg);
-var desktop=window.innerWidth>=900;
+/* Layout is measured once per resize/load, not on every scroll frame: the old
+   code read offsetHeight/clientWidth/offsetWidth inside frame(), which forced a
+   synchronous layout on every scroll frame. */
 var texts=document.querySelector('.ptexts');
-if(desktop){texts.style.right=seg%2?'auto':'0';texts.style.left=seg%2?'0':'auto'}
-else{texts.style.right='';texts.style.left=''}
+var M={vh:0,desktop:false,range:1,travel:22};
+function measure(){
+M.vh=window.innerHeight;
+M.desktop=window.innerWidth>=900;
+M.range=Math.max(1,stage.offsetHeight-(M.vh-64));
+M.travel=M.desktop?Math.max(0,(stage.clientWidth-feat.offsetWidth)/2-90):22;
+}
+var lastRight=null,lastLeft=null,lastFeatT='',lastFeatO='';
+var lastDescO=[],lastDescT=[];
+function frame(){
+var vh=M.vh,stick=64;
+var r=stage.getBoundingClientRect();
+var p=Math.max(0,Math.min(1,(stick-r.top)/M.range));
+var seg=Math.min(N-1,Math.floor(p*N));
+setSeg(seg);
+var desktop=M.desktop;
+var rt=desktop?(seg%2?'auto':'0'):'', lt=desktop?(seg%2?'0':'auto'):'';
+if(rt!==lastRight){lastRight=rt;texts.style.right=rt}
+if(lt!==lastLeft){lastLeft=lt;texts.style.left=lt}
 if(reduced){
-feat.style.opacity='1';
+if(lastFeatO!=='1'){lastFeatO='1';feat.style.opacity='1'}
 if(desktop){feat.style.left='0';feat.style.marginLeft='0';texts.style.left='auto';texts.style.right='0'}
 return;
 }
@@ -566,23 +570,29 @@ var e=ease(Math.max(0,Math.min(1,(vh*0.95-r.top)/(vh*0.5))));
 var sf=p*N;
 for(var i=0;i<descs.length;i++){
 var dd=Math.abs(sf-(i+0.5));
-var oo=Math.max(0,Math.min(1,(0.5-dd)/0.3));
-descs[i].style.opacity=oo.toFixed(3);
-descs[i].style.transform='translateY('+((sf-(i+0.5))*-26).toFixed(1)+'px)';
+var oo=Math.max(0,Math.min(1,(0.5-dd)/0.3)).toFixed(3);
+var ty='translateY('+((sf-(i+0.5))*-26).toFixed(1)+'px)';
+if(lastDescO[i]!==oo){lastDescO[i]=oo;descs[i].style.opacity=oo}
+if(lastDescT[i]!==ty){lastDescT[i]=ty;descs[i].style.transform=ty}
 }
 var wave=Math.sin(Math.PI*sf);
 /* Center at each handoff, alternate across the full desktop stage. */
-var travel=desktop?Math.max(0,(stage.clientWidth-feat.offsetWidth)/2-90):22;
+var travel=M.travel;
 var shift=-wave*travel*e;
 var tilt=14*wave*e;
 var drop=(1-e)*34+26*Math.abs(Math.cos(Math.PI*sf))*e;
-feat.style.opacity=e.toFixed(3);
-feat.style.transform='translate('+shift.toFixed(1)+'px,'+drop.toFixed(1)+'px) rotate('+tilt.toFixed(2)+'deg)';
+var fo=e.toFixed(3);
+if(lastFeatO!==fo){lastFeatO=fo;feat.style.opacity=fo}
+var ft='translate('+shift.toFixed(1)+'px,'+drop.toFixed(1)+'px) rotate('+tilt.toFixed(2)+'deg)';
+if(lastFeatT!==ft){lastFeatT=ft;feat.style.transform=ft}
 }
 var ticking=false;
 function onscroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){frame();ticking=false})}}
+function remeasure(){measure();frame()}
 window.addEventListener('scroll',onscroll,{passive:true});
-window.addEventListener('resize',onscroll);
+window.addEventListener('resize',remeasure);
+window.addEventListener('load',remeasure);
+if('ResizeObserver' in window)new ResizeObserver(function(){measure()}).observe(stage);
 setSeg(0);
 frame();
 });
@@ -620,12 +630,20 @@ cs.forEach(function(c){var d=document.createElement('i');d.className='dim';c.app
 var HOLD=1800,MOVE=600,PER=HOLD+MOVE;
 function pos(t){var k=Math.floor(t/PER),r=t-k*PER;var f=r<HOLD?0:(r-HOLD)/MOVE;f=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;return k+f}
 var la=null;window.addEventListener('resize',function(){la=null});
-function draw(t){var a=pos(t);if(a===la)return;la=a;var m=window.innerWidth<=760,step=m?150:236;
-cs.forEach(function(c,i){var d=((i-a)%n+n)%n;if(d>n/2)d-=n;var ad=Math.min(Math.abs(d),1.6),near=Math.min(Math.abs(d),1);
-var sc=1-.2*near-.06*Math.max(0,ad-1);var x=d*step*(m?1:1);
-c.style.transform='translate3d('+x.toFixed(1)+'px,0,0) scale('+sc.toFixed(3)+')';
-c.style.opacity=Math.abs(d)>(m?1.9:2.6)?0:1;c.style.zIndex=100-Math.round(Math.abs(d)*10);
-c.lastChild.style.opacity=(near*.55).toFixed(3)})}
+var mobile=window.innerWidth<=760;window.addEventListener('resize',function(){mobile=window.innerWidth<=760});
+function draw(t){var a=pos(t);if(a===la)return;la=a;var m=mobile,step=m?150:236;
+cs.forEach(function(c,i){var d=((i-a)%n+n)%n;if(d>n/2)d-=n;
+/* cards more than three slots out are fully transparent: skip their writes */
+if(Math.abs(d)>3){if(c._off!==1){c._off=1;c.style.opacity='0';c.style.zIndex='0'}return}
+c._off=0;
+var ad=Math.min(Math.abs(d),1.6),near=Math.min(Math.abs(d),1);
+var sc=1-.2*near-.06*Math.max(0,ad-1);var x=d*step;
+var tr='translate3d('+x.toFixed(1)+'px,0,0) scale('+sc.toFixed(3)+')';
+if(c._tr!==tr){c._tr=tr;c.style.transform=tr}
+var op=Math.abs(d)>(m?1.9:2.6)?'0':'1';if(c._op!==op){c._op=op;c.style.opacity=op}
+var zi=''+(100-Math.round(Math.abs(d)*10));if(c._zi!==zi){c._zi=zi;c.style.zIndex=zi}
+var dop=(near*.55).toFixed(3);if(c._dop!==dop){c._dop=dop;c.lastChild.style.opacity=dop}
+})}
 window.__car=draw;var vis=true,t0=performance.now(),paused=false;
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(car);
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -670,6 +688,15 @@ body{padding-bottom:92px}
 <a href="#skills" data-s="skills" aria-label="Skills" title="Skills"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg><span>Skills</span></a>
 <a href="#education" data-s="education" aria-label="Education" title="Education"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500"/></svg><span>Education</span></a>
 <a href="#contact" data-s="contact" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.500 7.500l8.500 6 8.500-6"/></svg><span>Contact</span></a></div>
-<script>(function(){var L=[].slice.call(document.querySelectorAll('.rail a')),ids=['top','about','projects','skills','education','contact'],tk=0;function u(){tk=0;var y=innerHeight*.4,cur='top';ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<=y)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='contact';L.forEach(function(a){a.classList.toggle('on',a.dataset.s===cur)})}addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(u)},{passive:true});u()})()</script>
+<script>(function(){var L=[].slice.call(document.querySelectorAll('.rail a')),ids=['top','about','projects','skills','education','contact'],tk=0,offs=[],docH=1e9,cur=null;
+/* section offsets are cached and refreshed on resize/load, so scrolling no
+   longer runs six getBoundingClientRect() layout reads per frame */
+function measure(){docH=document.documentElement.scrollHeight;offs=ids.map(function(i){var e=document.getElementById(i);return e?e.getBoundingClientRect().top+scrollY:Infinity})}
+function u(){tk=0;var y=innerHeight*.4,n='top';for(var i=0;i<ids.length;i++){if(offs[i]<=scrollY+y)n=ids[i]}if(innerHeight+scrollY>=docH-4)n='contact';if(n===cur)return;cur=n;L.forEach(function(a){a.classList.toggle('on',a.dataset.s===n)})}
+addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(u)},{passive:true});
+addEventListener('resize',function(){measure();u()});
+addEventListener('load',function(){measure();u()});
+if('ResizeObserver' in window)new ResizeObserver(function(){measure();u()}).observe(document.body);
+measure();u()})()</script>
 </body>
 </html>
