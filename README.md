@@ -8,17 +8,18 @@ A responsive personal portfolio presenting Mohamed Elsayed's Flutter projects, s
 
 ## Features
 
-- Six Flutter project cards with source-code links and concise project summaries.
-- Real app screenshot galleries for Travel Guide, Movie Browser, ToDo, and Weather Now.
-- A neon cyan/purple theme, animated Flutter mark, and typed hero introduction.
-- Scroll-reveal effects with reduced-motion support.
+- Six Flutter projects with source-code links and concise summaries: five with real app screenshot galleries in the hero carousel, plus a text-only case card for the PDF Library.
+- A slim icon rail on desktop and a bottom dock on phones.
+- A neon cyan/purple theme with a static code-pattern backdrop inside the hero and an animated Flutter mark.
+- A scroll-driven 3D phone in the projects section on desktop: it turns a full 360 degrees, showing a designed back (camera island and monogram), then settles to one side of each project. Phones get a completely still phone, no motion at all.
+- A static hero headline, and no scroll-reveal animations, to keep scrolling smooth on low-end phones.
 - Responsive layouts and horizontally scrollable screenshot galleries on smaller screens.
 - About, skills, education, and contact sections, plus a downloadable PDF CV.
 - Page metadata, a canonical URL, and structured person data.
 
 ## Preview
 
-![Live portfolio desktop preview](https://github.com/user-attachments/assets/ccef98ea-50ab-4bfc-887a-f1eed0f13384)
+![Live portfolio desktop preview](readme-preview.png)
 
 ## Tech stack
 
@@ -40,7 +41,8 @@ Open `http://localhost:8000` in a browser. This is a website repository, so Flut
 
 ```text
 index.html                                  # Page markup, styles, scripts, embedded images
-Mohamed_Elsayed_Flutter_Developer_CV.pdf      # Downloadable CV
+Mohamed_Elsayed_Flutter_Developer_CV.pdf    # Downloadable CV
+readme-preview.png                          # Screenshot used at the top of this README
 README.md                                   # Project documentation
 ```
 
