@@ -19,7 +19,7 @@ A responsive personal portfolio presenting Mohamed Elsayed's Flutter projects, s
 
 ## Preview
 
-![Live portfolio desktop preview](readme-preview.png)
+![Mohamed Elsayed portfolio](assets/og-image.jpg)
 
 ## Tech stack
 
@@ -42,7 +42,6 @@ Open `http://localhost:8000` in a browser. This is a website repository, so Flut
 ```text
 index.html                                  # Page markup, styles, scripts, embedded images
 Mohamed_Elsayed_Flutter_Developer_CV.pdf    # Downloadable CV
-readme-preview.png                          # Screenshot used at the top of this README
 README.md                                   # Project documentation
 ```
 
